@@ -9,7 +9,7 @@ import unittest
 from pathlib import Path
 
 SKILL = Path(__file__).resolve().parents[1]
-VERSION = "2.5.0"
+VERSION = "2.6.0"
 
 
 def frontmatter_version(text: str) -> str:

@@ -187,7 +187,7 @@ knowledge-base-builder/
 ├── references/              基座契约、工作回路、双链与知识关系、微信适配、微信定时扫描、Agent 适配、对话样例、理念、访谈、流程、运转、架构、路由、模块安装
 ├── templates/               骨架（含 AGENTS.md、CLAUDE.md、工作回路、采用记录、开场卡、现状扫描、工作数据技能表、私人来源清单、kb-base.json）
 ├── modules/                 8 个日常模块（SKILL.template.md）+ manifest.json 登记表
-├── scripts/                 check_kb.py、check_links.py、repair_kb.py、install_modules.py、discover_person.py、wechat_probe.py、wechat_scan.py、wechat_schedule.ps1、wechat_install.py
+├── scripts/                 check_kb.py、check_links.py、repair_kb.py、install_modules.py、discover_person.py、wechat_probe.py、wechat_scan.py、wechat_customer_scan.py、wechat_schedule.ps1、wechat_install.py
 ├── tools/wechat/            wechat-cli Moments 补丁（不放二进制）
 ├── evals/                   触发测试、场景、输出验收、验收清单
 ├── agents/interface.yaml    跨 Agent 接口
@@ -196,6 +196,8 @@ knowledge-base-builder/
 ```
 
 ## 版本
+
+v2.6.0（2026-11-30）：微信扫库两种模式：全库发现 + 客户库反查；反查只扫已有客户，输出咨询/待回复/群发。
 
 v2.5.0（2026-11-30）：新增 Obsidian 双链与知识关系标准：三问法、三类入口、断链/孤立卡审计。
 
