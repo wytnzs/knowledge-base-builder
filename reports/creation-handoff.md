@@ -4,6 +4,14 @@
 
 把 `knowledge-base-builder` 从「建库工具」改成「建库 + 用上」的跨 Agent 基座，版本 `2.1.0`。
 
+> 2026-11-28 更新到 v2.2.0：新增 `references/系统总图.md`、`数据获取.md`、`工作习惯转Skill.md`、`使用说明.md`、`虚构职业走查.md`；SKILL 新增「固」模式。
+>
+> 2026-11-29 更新到 v2.3.0：`check_kb` 只认根文件；新增 `repair_kb.py`（老库只补四个根文件）。
+>
+> 2026-11-29 更新到 v2.4.0：新增微信按需/定时扫库（`wechat_scan.py`、`wechat_schedule.ps1`），probe 识别本地 chatlog 栈。
+>
+> 2026-11-30 更新到 v2.5.0：新增 Obsidian 双链与知识关系标准（`references/双链与知识关系.md`）和 `check_links.py` 审计。
+
 ## 研究过的参考
 
 | 参考 | 学到什么 | 用在哪 | 没用什么 |

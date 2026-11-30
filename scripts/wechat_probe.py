@@ -165,6 +165,39 @@ def _chatlog_plus_info():
     return info
 
 
+def _chatlog_stacks():
+    """探测本机已有的 chatlog 栈（WeChatChatlogStack / ICOStack / 环境变量）。"""
+    homes = [
+        os.environ.get("WECHAT_CHATLOG_HOME", ""),
+        r"D:\Claude\_infra\_tools\WeChatChatlogStack",
+        r"D:\Claude\_infra\_tools\WeChatChatlogICOStack",
+        os.path.join(os.environ.get("LOCALAPPDATA", ""), "WeChatChatlogStack"),
+    ]
+    found, seen = [], set()
+    for home in homes:
+        if not home or not os.path.isdir(home):
+            continue
+        cfg = os.path.join(home, "config", "wechat.json")
+        if not os.path.isfile(cfg):
+            continue
+        key = os.path.normcase(os.path.normpath(home))
+        if key in seen:
+            continue
+        seen.add(key)
+        try:
+            with open(cfg, encoding="utf-8") as f:
+                data = json.load(f)
+        except (OSError, ValueError):
+            continue
+        data_dir = data.get("data_dir", "")
+        name = os.path.basename(data_dir)
+        parts = name.split("_")
+        account = "_".join(parts[:2]) if parts and parts[0] == "wxid" and len(parts) >= 2 else (parts[0] if parts else "")
+        found.append({"home": home, "account": account, "data_dir": data_dir,
+                      "version": data.get("version"), "saved_at": data.get("saved_at")})
+    return found
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--format", choices=["json", "text"], default="json")
@@ -176,11 +209,12 @@ def main():
     cli = _wechat_cli_info()
     wx = _wx_info()
     plus = _chatlog_plus_info()
+    stacks = _chatlog_stacks()
 
     chat = "wechat-cli" if cli["chat"] else ("wx" if wx["chat"] else (
-        "chatlog-plus" if plus["running"] else "none"))
+        "chatlog-stack" if stacks else ("chatlog-plus" if plus["running"] else "none")))
     moments = "wechat-cli" if cli["moments"] else ("wx" if wx["moments"] else (
-        "chatlog-plus" if plus["moments"] else "none"))
+        "chatlog-stack" if stacks else ("chatlog-plus" if plus["moments"] else "none")))
 
     system = platform.system().lower()
     payload = {
@@ -196,6 +230,7 @@ def main():
             "wechat-cli": cli,
             "wx": wx,
             "chatlog-plus": plus,
+            "chatlog-stack": {"installed": bool(stacks), "stacks": stacks},
         },
         "recommendation": {"chat": chat, "moments": moments},
     }
@@ -216,6 +251,10 @@ def main():
           + (f"，聊天{'可' if wx['chat'] else '不可'}，朋友圈{'可' if wx['moments'] else '不可'}"
              if wx["installed"] else ""))
     print(f"chatlog-plus：{'运行中' if plus['running'] else '未运行'}")
+    if stacks:
+        print("chatlog 栈：" + "、".join(f"{s['account']}（{s['home']}）" for s in stacks))
+    else:
+        print("chatlog 栈：没有")
     print(f"建议：聊天用 {chat}，朋友圈用 {moments}")
     return 0
 

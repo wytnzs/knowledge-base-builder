@@ -9,8 +9,9 @@ description: >
   日常动作由配套模块负责：收件→inbox-triage、铸卡→knowledge-card、主题→theme-map、
   项目→project-ops、复盘→area-review、标准变了→me-update、外部数据→data-warehouse、
   体检→kb-health。
+  也管：数据从哪来、怎么建数据仓、反复做的事怎么固化成 skill、主库和数据仓/客户库怎么配合、按需/定时扫微信客户候选、Obsidian 双链怎么连。
   NOT FOR：写内容（另走内容管线）。
-version: 2.1.0
+version: 2.5.0
 ---
 
 # 知识库原技能 · 基座
@@ -60,6 +61,19 @@ version: 2.1.0
 
 接口见 `references/基座契约.md`。**别的 skill 要接这个库，读那一页，不要自己猜目录名。**
 
+除了建库，本 skill 还管四件事：
+
+| 要回答什么 | 读哪页 |
+|---|---|
+| 主库、数据仓、客户库、skill、产出怎么配合 | `references/系统总图.md` |
+| 数据从哪来、什么时候建仓、字段怎么设计 | `references/数据获取.md` |
+| 反复做的事怎么固化成 skill、什么不该做 | `references/工作习惯转Skill.md` |
+| 建好之后怎么用、每周做什么 | `references/使用说明.md` |
+| Obsidian 双链怎么连、连多少、怎么审计 | `references/双链与知识关系.md` |
+| 一个完整职业的走查 | `references/虚构职业走查.md` |
+
+**建库不是终点。** 库建好之后，数据怎么进、习惯怎么固化、系统怎么配合，都在这几页里。
+
 ## 先判断这次是哪种活
 
 | 他说的话 | 模式 | 走法 |
@@ -68,6 +82,8 @@ version: 2.1.0
 | 我有库，但不好用 / 找不到 | **长**（优化） | 先体检，再补最堵的那一层 |
 | 我要拆库 / 换结构 / 合并几个库 | **修**（重构） | 先盘点冻结，再迁移，全程留回滚 |
 | 我有库，但基本没用起来 | **用**（采用） | 采用诊断：选一条回路，准备真材料跑到跑通，查断点 |
+| 有件事反复做，想固化成 skill | **固**（固化） | 先看它跑过几次；读 `references/工作习惯转Skill.md`，四要素写 SKILL.md，验收后升版本 |
+| 想按需/定时扫微信、整理客户线索 | **扫**（扫库） | 读 `references/微信定时扫描.md`；先 probe 认栈和账号，再 `wechat_scan.py`；定时用 `wechat_schedule.ps1`；只建候选，不搬原文 |
 
 判断不了就问一句：「你现在是有东西没地方放，还是有地方但不好用，还是建了没用起来？」
 
@@ -151,11 +167,18 @@ version: 2.1.0
 - 要决定写入哪份 Agent 规则、模块怎么装、装不了怎么降级 → `references/Agent适配.md`
 - 要判断他的库为什么用不上、怎么选第一条回路 → `references/工作回路.md`
 - 要接微信/朋友圈、判断能不能扫、怎么装、怎么读 → `references/微信适配.md`
+- 要按需/定时扫微信、出客户候选 → `references/微信定时扫描.md`、`scripts/wechat_scan.py`、`scripts/wechat_schedule.ps1`
 - 要看一段完整对话怎么走 → `references/对话样例.md`
 - 要接别的 skill、定接口、升版本 → `references/基座契约.md`
 - 要装日常子 skill → `modules/`、`references/模块安装.md`
 - 有外部表格/PDF/系统导出要变成能查的库 → `modules/data-warehouse/`
 - 要体检、验收 → `scripts/check_kb.py`（`--profile base` / `use` / `v0`）、`evals/checklist.md`
+- 要解释主库和数据仓/客户库怎么配合 → `references/系统总图.md`
+- 数据从哪来、什么时候建仓、字段怎么设计 → `references/数据获取.md`
+- 反复做的事怎么固化成 skill、什么不该做 → `references/工作习惯转Skill.md`
+- 建好之后怎么用、每周做什么 → `references/使用说明.md`
+- 双链怎么连、什么时候只打标签、断链/孤立卡怎么审计 → `references/双链与知识关系.md`、`scripts/check_links.py`
+- 要看一个完整职业的走查 → `references/虚构职业走查.md`
 
 ## 不要做的事
 
