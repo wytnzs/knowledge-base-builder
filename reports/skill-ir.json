@@ -3,7 +3,7 @@
   "generated_at": "2026-11-30",
   "package": {
     "name": "knowledge-base-builder",
-    "version": "2.5.0",
+    "version": "2.6.0",
     "owner": "王永涛",
     "maturity_tier": "library",
     "lifecycle_stage": "production",
@@ -94,6 +94,7 @@
       "scripts\\discover_person.py",
       "scripts\\install_modules.py",
       "scripts\\repair_kb.py",
+      "scripts\\wechat_customer_scan.py",
       "scripts\\wechat_install.py",
       "scripts\\wechat_probe.py",
       "scripts\\wechat_scan.py"

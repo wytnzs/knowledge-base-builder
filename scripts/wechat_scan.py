@@ -46,6 +46,8 @@ KEYWORDS = {
     "sales": ["报价", "方案", "产品", "链接", "对比", "价格"],
 }
 SESSION_RE = re.compile(r"^(.+?)\(([^)]+)\)\s+(\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2})")
+PEER_NAME_WORDS = ("保险", "理赔", "核保", "规划", "代理", "经纪", "咨询", "工作室", "事务所",
+                   "团队", "招募", "渠道", "保单托管", "理赔咨询")
 
 
 def find_stack(name_or_path: str) -> Path:
@@ -117,9 +119,12 @@ def score_text(text: str) -> dict[str, int]:
     return {key: sum(1 for word in words if word in lowered) for key, words in KEYWORDS.items()}
 
 
-def classify(score: dict[str, int], count: int) -> str:
+def classify(score: dict[str, int], count: int, name: str = "") -> str:
     customer = score["claim"] * 2 + score["customer"]
     partner = score["partner"] * 2 + score["sales"]
+    # 名字里带保险/理赔/咨询的多是同行，不因名字里的“理赔”当客户
+    if any(word in name for word in PEER_NAME_WORDS):
+        return "同行/渠道"
     if customer >= 2 and customer >= partner:
         return "客户候选"
     if partner >= 2:
@@ -191,7 +196,7 @@ def main() -> int:
             "last_time": last,
             "preview": session.get("preview", ""),
             "score": score,
-            "type": classify(score, 0),
+            "type": classify(score, 0, contact["name"]),
         })
     rows.sort(key=lambda r: (r["score"]["claim"] * 2 + r["score"]["customer"], r["last_time"]), reverse=True)
     candidates = [r for r in rows if r["type"] == "客户候选"]
