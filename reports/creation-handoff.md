@@ -13,6 +13,8 @@
 > 2026-11-30 更新到 v2.5.0：新增 Obsidian 双链与知识关系标准（`references/双链与知识关系.md`）和 `check_links.py` 审计。
 >
 > 2026-11-30 更新到 v2.6.0：新增客户库反查微信 `wechat_customer_scan.py`；全库扫库保留为摸底模式。
+>
+> 2026-11-30 更新到 v2.7.0：反查优先读 `wechat_id`；新增 macOS/Linux 的 `--backend wechat-cli`。
 
 ## 研究过的参考
 

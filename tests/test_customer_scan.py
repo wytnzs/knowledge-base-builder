@@ -102,6 +102,21 @@ class TestCustomerScan(unittest.TestCase):
         self.assertIn("重疾", report)
         self.assertIn("群发/推广", report)
 
+    def test_wechat_cli_backend(self):
+        fake = self.tmp / "fake_cli.py"
+        fake.write_text("""import json
+print(json.dumps([
+  {"time": "2026-11-01T10:00:00+08:00", "isSelf": False, "content": "我想给孩子买重疾"},
+  {"time": "2026-11-01T10:01:00+08:00", "isSelf": True, "content": "好"},
+], ensure_ascii=False))
+""", encoding="utf-8")
+        r = run(*self.args(), "--backend", "wechat-cli", "--cli", str(fake), "--apply", "--json")
+        self.assertEqual(r.returncode, 0, r.stderr)
+        payload = json.loads(r.stdout)
+        self.assertEqual(payload["backend"], "wechat-cli")
+        self.assertEqual(payload["matched"], 3)
+        self.assertEqual(payload["consulting"], 3)
+
     def test_missing_consent_refuses(self):
         r = run("--vault", str(self.vault), "--api-url", f"http://127.0.0.1:{self.port}",
                 "--out", str(self.out), "--date", "2026-11-01")
