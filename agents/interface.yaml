@@ -1,6 +1,6 @@
 interface:
   display_name: "知识库原技能 · 基座"
-  short_description: "从零建起自己的知识库，建库当天跑通第一条工作回路；跨 Claude Code / Codex / WorkBuddy"
+  short_description: "从零建起自己的知识库，当天跑通第一条工作回路；也管数据获取、系统配合和把习惯固化成 skill"
   default_prompt: >-
     Use $knowledge-base-builder to build a personal knowledge base and get it used in real work, not just create folders.
     Ask three things first: what materials they have, what they want the base to accomplish, and which recurring task they do every week.
@@ -16,6 +16,9 @@ interface:
     - "我主要用 WorkBuddy，不用 Claude Code，这套能用吗"
     - "帮我把这个库接进每周写稿的流程"
     - "我的库建了半年，东西不少，但每次干活还是从头找"
+    - "我每周都做同一件事，能不能固化成 skill"
+    - "数据从哪来，怎么建一个能查的库"
+    - "主库、客户库、判例库这些到底怎么配合"
 compatibility:
   canonical_format: "agent-skills"
   adapter_targets:

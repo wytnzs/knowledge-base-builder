@@ -74,6 +74,12 @@ def walk(root):
     return docs, dirs
 
 
+def root_docs(docs, root):
+    """只取根目录的文档；子目录里的同名文件不算基座文件。"""
+    root_abs = os.path.abspath(root)
+    return [d for d in docs if os.path.dirname(os.path.abspath(d["path"])) == root_abs]
+
+
 def has_dir_like(root, names):
     for entry in os.listdir(root):
         full = os.path.join(root, entry)
@@ -117,7 +123,7 @@ def main():
     def add(name, ok, detail, fix="", phase=0):
         checks.append({"name": name, "ok": ok, "detail": detail, "fix": fix, "phase": phase})
 
-    readme = [d for d in docs if os.path.basename(d["path"]).lower() == "readme.md"]
+    readme = [d for d in root_docs(docs, root) if os.path.basename(d["path"]).lower() == "readme.md"]
     add("说明书 README", bool(readme), f"{len(readme)} 份" if readme else "没有",
         "在根目录写一份 README：这个库干什么、每个区放什么", 9)
 
@@ -126,7 +132,7 @@ def main():
         inbox = None
     if not inbox:
         # 先从写入规则的反引号路径里认
-        for d in docs:
+        for d in root_docs(docs, root):
             if d["type"] == "write_rules" or "写入" in os.path.basename(d["path"]):
                 for tok in re.findall(r"`([^`\n]+)`", d["text"]):
                     first = re.split(r"[/\\]", tok.strip().strip("/\\"))[0]
@@ -140,11 +146,11 @@ def main():
     add("唯一入口", bool(inbox), inbox or "没识别到（入口叫别的名字就用 --inbox 指定）",
         "建一个入口目录，所有新东西先丢这里", 3)
 
-    zone = count(docs, "zone_map") or len([d for d in docs if "职责" in os.path.basename(d["path"])])
+    zone = count(root_docs(docs, root), "zone_map") or len([d for d in root_docs(docs, root) if "职责" in os.path.basename(d["path"])])
     add("分区职责表", zone > 0, f"{zone} 份",
         "写一份分区职责表：每个区放什么、不放什么", 2)
 
-    wr = count(docs, "write_rules") or len([d for d in docs if "写入" in os.path.basename(d["path"])])
+    wr = count(root_docs(docs, root), "write_rules") or len([d for d in root_docs(docs, root) if "写入" in os.path.basename(d["path"])])
     add("写入规则", wr > 0, f"{wr} 份",
         "写清东西从哪进、什么时候建卡、什么不建", 3)
 
@@ -234,13 +240,13 @@ def main():
         detail,
         "用 templates/AGENTS.md 写规则正文；Claude Code 再加一个 CLAUDE.md 入口", 9)
 
-    loop_doc = [d for d in docs
+    loop_doc = [d for d in root_docs(docs, root)
                 if d.get("type") == "work_loop" or os.path.basename(d["path"]) == "工作回路.md"]
     loop_ok = bool(loop_doc) and "{{" not in loop_doc[0]["text"]
     add("工作回路", loop_ok, "有" if loop_ok else ("没填完" if loop_doc else "没有"),
         "写一条真实工作回路：触发 / 读什么 / 产出什么 / 写回什么", 9)
 
-    adopt = [d for d in docs
+    adopt = [d for d in root_docs(docs, root)
              if d.get("type") == "adoption_log" or os.path.basename(d["path"]) == "采用记录.md"]
     rows = 0
     if adopt:

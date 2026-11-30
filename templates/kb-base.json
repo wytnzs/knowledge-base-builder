@@ -1,13 +1,15 @@
 {
   "base": "knowledge-base-builder",
-  "version": "2.1.0",
+  "version": "2.5.0",
   "contract": 2,
   "created": "{{date}}",
   "updated": "{{date}}",
   "agent": {
     "primary": "claude-code",
     "rules": "AGENTS.md",
-    "adapters": ["CLAUDE.md"],
+    "adapters": [
+      "CLAUDE.md"
+    ],
     "modules_mode": "skills",
     "skills_dir": ".claude/skills"
   },

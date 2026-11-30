@@ -1,9 +1,9 @@
 {
   "schema_version": "2.0.0-qiaomu-lite",
-  "generated_at": "2026-11-14",
+  "generated_at": "2026-11-30",
   "package": {
     "name": "knowledge-base-builder",
-    "version": "2.1.0",
+    "version": "2.5.0",
     "owner": "王永涛",
     "maturity_tier": "library",
     "lifecycle_stage": "production",
@@ -11,8 +11,8 @@
     "upstream_sync": {}
   },
   "intent": {
-    "description": "知识库基座：帮一个人从零建起自己的知识库，并在建库当天用一件真事跑通第一条工作回路， 让库真正用进工作，而不是建完就放着。跨 Agent：Claude Code、Codex、WorkBuddy、通用聊天。 触发：我想建个知识库、帮我搭一个知识库、知识库怎么建、知识库怎么用、 建了知识库但用不上、怎么让 AI 用我的库干活、给知识库做地基、 我要把库拆开/换结构、建完要装日常模块、知识库升级。 日常动作由配套模块负责：收件→inbox-triage、铸卡→knowledge-card、主题→theme-map、 项目→project-ops、复盘→area-review、标准变了→me-update、外部数据→data-warehouse、 体检→kb-health。 NOT FOR：写内容（另走内容管线）。\n",
-    "job_to_be_done": "知识库基座：帮一个人从零建起自己的知识库，并在建库当天用一件真事跑通第一条工作回路， 让库真正用进工作，而不是建完就放着。跨 Agent：Claude Code、Codex、WorkBuddy、通用聊天。 触发：我想建个知识库、帮我搭一个知识库、知识库怎么建、知识库怎么用、 建了知识库但用不上、怎么让 AI 用我的库干活、给知识库做地基、 我要把库拆开/换结构、建完要装日常模块、知识库升级。 日常动作由配套模块负责：收件→inbox-triage、铸卡→knowledge-card、主题→theme-map、 项目→project-ops、复盘→area-review、标准变了→me-update、外部数据→data-warehouse、 体检→kb-health。 NOT FOR：写内容（另走内容管线）。\n",
+    "description": "知识库基座：帮一个人从零建起自己的知识库，并在建库当天用一件真事跑通第一条工作回路， 让库真正用进工作，而不是建完就放着。跨 Agent：Claude Code、Codex、WorkBuddy、通用聊天。 触发：我想建个知识库、帮我搭一个知识库、知识库怎么建、知识库怎么用、 建了知识库但用不上、怎么让 AI 用我的库干活、给知识库做地基、 我要把库拆开/换结构、建完要装日常模块、知识库升级。 日常动作由配套模块负责：收件→inbox-triage、铸卡→knowledge-card、主题→theme-map、 项目→project-ops、复盘→area-review、标准变了→me-update、外部数据→data-warehouse、 体检→kb-health。 也管：数据从哪来、怎么建数据仓、反复做的事怎么固化成 skill、主库和数据仓/客户库怎么配合、按需/定时扫微信客户候选、Obsidian 双链怎么连。 NOT FOR：写内容（另走内容管线）。\n",
+    "job_to_be_done": "知识库基座：帮一个人从零建起自己的知识库，并在建库当天用一件真事跑通第一条工作回路， 让库真正用进工作，而不是建完就放着。跨 Agent：Claude Code、Codex、WorkBuddy、通用聊天。 触发：我想建个知识库、帮我搭一个知识库、知识库怎么建、知识库怎么用、 建了知识库但用不上、怎么让 AI 用我的库干活、给知识库做地基、 我要把库拆开/换结构、建完要装日常模块、知识库升级。 日常动作由配套模块负责：收件→inbox-triage、铸卡→knowledge-card、主题→theme-map、 项目→project-ops、复盘→area-review、标准变了→me-update、外部数据→data-warehouse、 体检→kb-health。 也管：数据从哪来、怎么建数据仓、反复做的事怎么固化成 skill、主库和数据仓/客户库怎么配合、按需/定时扫微信客户候选、Obsidian 双链怎么连。 NOT FOR：写内容（另走内容管线）。\n",
     "target_users": [
       "Qiaomu operator"
     ],
@@ -68,25 +68,35 @@
   "resources": {
     "references": [
       "references\\Agent适配.md",
+      "references\\使用说明.md",
       "references\\协作路由.md",
+      "references\\双链与知识关系.md",
       "references\\基座契约.md",
       "references\\基础架构.md",
       "references\\对话样例.md",
+      "references\\工作习惯转Skill.md",
       "references\\工作回路.md",
       "references\\建库流程.md",
+      "references\\微信定时扫描.md",
       "references\\微信适配.md",
+      "references\\数据获取.md",
       "references\\模块安装.md",
       "references\\理念.md",
       "references\\第二大脑方法.md",
+      "references\\系统总图.md",
+      "references\\虚构职业走查.md",
       "references\\访谈问题库.md",
       "references\\运转态势.md"
     ],
     "scripts": [
       "scripts\\check_kb.py",
+      "scripts\\check_links.py",
       "scripts\\discover_person.py",
       "scripts\\install_modules.py",
+      "scripts\\repair_kb.py",
       "scripts\\wechat_install.py",
-      "scripts\\wechat_probe.py"
+      "scripts\\wechat_probe.py",
+      "scripts\\wechat_scan.py"
     ],
     "evals": [
       "evals\\checklist.md",

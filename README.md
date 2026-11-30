@@ -29,6 +29,19 @@
 
 接口、版本和升级规则见 `references/基座契约.md`。
 
+## 除了建库，还管这些事
+
+| 要回答什么 | 读哪页 |
+|---|---|
+| 主库、数据仓、客户库、skill、产出怎么配合 | `references/系统总图.md` |
+| 数据从哪来、什么时候建仓、字段怎么设计 | `references/数据获取.md` |
+| 反复做的事怎么固化成 skill、什么不该做 | `references/工作习惯转Skill.md` |
+| 建好之后怎么用、每周做什么 | `references/使用说明.md` |
+| 一个完整职业的走查 | `references/虚构职业走查.md` |
+| Obsidian 双链怎么连、连多少、怎么审计 | `references/双链与知识关系.md` |
+
+建库不是终点。库建好之后，数据怎么进、习惯怎么固化、系统怎么配合，都在这几页里。
+
 ## 五个根文件
 
 | 文件 | 给谁看 | 管什么 |
@@ -171,10 +184,10 @@ python scripts/trigger_eval.py . --cases evals/trigger_cases.json
 ```text
 knowledge-base-builder/
 ├── SKILL.md                 主 skill：建 / 长 / 修 / 用
-├── references/              基座契约、工作回路、Agent 适配、微信适配、对话样例、理念、访谈、流程、运转、架构、路由、模块安装
+├── references/              基座契约、工作回路、双链与知识关系、微信适配、微信定时扫描、Agent 适配、对话样例、理念、访谈、流程、运转、架构、路由、模块安装
 ├── templates/               骨架（含 AGENTS.md、CLAUDE.md、工作回路、采用记录、开场卡、现状扫描、工作数据技能表、私人来源清单、kb-base.json）
 ├── modules/                 8 个日常模块（SKILL.template.md）+ manifest.json 登记表
-├── scripts/                 check_kb.py、install_modules.py、discover_person.py、wechat_probe.py、wechat_install.py
+├── scripts/                 check_kb.py、check_links.py、repair_kb.py、install_modules.py、discover_person.py、wechat_probe.py、wechat_scan.py、wechat_schedule.ps1、wechat_install.py
 ├── tools/wechat/            wechat-cli Moments 补丁（不放二进制）
 ├── evals/                   触发测试、场景、输出验收、验收清单
 ├── agents/interface.yaml    跨 Agent 接口
@@ -184,7 +197,15 @@ knowledge-base-builder/
 
 ## 版本
 
-v2.1.0
+v2.5.0（2026-11-30）：新增 Obsidian 双链与知识关系标准：三问法、三类入口、断链/孤立卡审计。
+
+v2.4.0（2026-11-29）：新增微信按需/定时扫库：probe 认本地 chatlog 栈、扫库前核对账号、只建客户候选索引、计划任务。
+
+v2.3.0（2026-11-29）：体检只认根文件；新增老库修复 `repair_kb.py`（只补 4 个根文件，不动正文）。
+
+v2.2.0（2026-11-28）：并入系统总图、数据获取、工作习惯转 Skill、使用说明、虚构走查；新增「固」模式。
+
+v2.1.0：先了解人，微信可选；v2.0：基座化、工作回路、跨 Agent。
 
 ## License
 

@@ -28,7 +28,6 @@ import os
 import shutil
 import sys
 
-BASE_VERSION = "2.1.0"
 SUPPORTED_CONTRACT = 2
 BASE_FILE = ".kb-base.json"
 MODULE_SRC = "SKILL.template.md"
@@ -72,6 +71,16 @@ TEXT_EXT = {".md", ".json", ".py", ".txt", ".yaml", ".yml", ".csv", ".html", ".c
 
 def skill_root():
     return os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
+
+def base_version():
+    """从 manifest.json 读版本，避免脚本里写死后过期。"""
+    path = os.path.join(skill_root(), "manifest.json")
+    try:
+        with open(path, "r", encoding="utf-8") as f:
+            return json.load(f).get("version") or "2.3.0"
+    except (OSError, ValueError):
+        return "2.3.0"
 
 
 def load_registry(root):
@@ -159,7 +168,7 @@ def stamp_base(target, base, declared, installed, data_root, agent, dry_run):
     today = datetime.date.today().isoformat()
     data = dict(base) if base else {}
     data["base"] = "knowledge-base-builder"
-    data["version"] = BASE_VERSION
+    data["version"] = base_version()
     data["contract"] = SUPPORTED_CONTRACT
     data.setdefault("created", today)
     data["updated"] = today
@@ -184,6 +193,43 @@ def stamp_base(target, base, declared, installed, data_root, agent, dry_run):
     print(f"[基座] 已更新 {BASE_FILE}：{len(names)} 个模块 / {agent['primary']}")
 
 
+def uninstall_modules(target, base, agent, names, dry_run=False):
+    inside = os.path.abspath(target)
+    removed, skipped = [], []
+    for name in names:
+        main_out, aux_out = output_paths(target, agent, name)
+        paths = [aux_out] if agent["modules_mode"] == "skills" else [main_out, aux_out]
+        for path in paths:
+            absolute = os.path.abspath(path)
+            if os.path.commonpath([inside, absolute]) != inside:
+                print(f"[跳过] {name}: 路径越界")
+                skipped.append(name)
+                continue
+            if not os.path.exists(absolute):
+                continue
+            if dry_run:
+                print(f"[预览] 卸载 {name} -> {os.path.relpath(absolute, target)}")
+            else:
+                if os.path.isdir(absolute):
+                    shutil.rmtree(absolute)
+                else:
+                    os.remove(absolute)
+                print(f"[卸载] {name} -> {os.path.relpath(absolute, target)}")
+            removed.append(name)
+    if not dry_run and base is not None:
+        data = dict(base)
+        old = [m.get("name") if isinstance(m, dict) else m for m in (base.get("modules") or [])]
+        data["modules"] = [n for n in old if n not in names]
+        data["updated"] = datetime.date.today().isoformat()
+        with open(os.path.join(target, BASE_FILE), "w", encoding="utf-8") as f:
+            json.dump(data, f, ensure_ascii=False, indent=2)
+            f.write("\n")
+        print(f"[基座] 已更新 {BASE_FILE}：剩 {len(data['modules'])} 个模块")
+    unique_removed = sorted(set(removed))
+    print(f"完成：卸载 {len(unique_removed)} 个，跳过 {len(set(skipped))} 个。")
+    return 0
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--list", action="store_true", help="列出模块")
@@ -197,6 +243,7 @@ def main():
     ap.add_argument("--data-root", help="外部数据仓目录名")
     ap.add_argument("--force", action="store_true", help="已存在也覆盖")
     ap.add_argument("--dry-run", action="store_true", help="只打印，不写文件")
+    ap.add_argument("--uninstall", action="store_true", help="卸载已装模块；--modules default 表示全部已装")
     args = ap.parse_args()
 
     root = skill_root()
@@ -226,6 +273,13 @@ def main():
     roles, declared = resolve_roles(target, base, args)
     agent = resolve_agent(base, args)
     data_root = args.data_root or (base or {}).get("data_root") or "数据"
+
+    if args.uninstall:
+        if args.modules == "default":
+            names = [m.get("name") if isinstance(m, dict) else m for m in (base or {}).get("modules", [])]
+        else:
+            names = [x.strip() for x in args.modules.split(",") if x.strip()]
+        return uninstall_modules(target, base, agent, names, args.dry_run)
 
     if args.modules == "default":
         names = defaults
