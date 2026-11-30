@@ -54,7 +54,7 @@ class TestModules(unittest.TestCase):
             self.assertTrue((self.root / ".claude" / "skills" / name / "SKILL.md").exists(), name)
 
         data = json.loads((self.root / ".kb-base.json").read_text(encoding="utf-8"))
-        self.assertEqual(data["version"], "2.6.0")
+        self.assertEqual(data["version"], "2.7.0")
         self.assertEqual(data["agent"]["primary"], "claude-code")
 
         check = run(CHECK, "--root", str(self.root), "--profile", "use")

@@ -11,7 +11,7 @@ description: >
   体检→kb-health。
   也管：数据从哪来、怎么建数据仓、反复做的事怎么固化成 skill、主库和数据仓/客户库怎么配合、按需/定时扫微信客户候选、Obsidian 双链怎么连。
   NOT FOR：写内容（另走内容管线）。
-version: 2.6.0
+version: 2.7.0
 ---
 
 # 知识库原技能 · 基座
@@ -83,7 +83,7 @@ version: 2.6.0
 | 我要拆库 / 换结构 / 合并几个库 | **修**（重构） | 先盘点冻结，再迁移，全程留回滚 |
 | 我有库，但基本没用起来 | **用**（采用） | 采用诊断：选一条回路，准备真材料跑到跑通，查断点 |
 | 有件事反复做，想固化成 skill | **固**（固化） | 先看它跑过几次；读 `references/工作习惯转Skill.md`，四要素写 SKILL.md，验收后升版本 |
-| 想按需/定时扫微信、整理客户线索 | **扫**（扫库） | 读 `references/微信定时扫描.md`；先 probe 认栈和账号；全库发现用 `wechat_scan.py`，已有客户库用 `wechat_customer_scan.py` 反查；定时用 `wechat_schedule.ps1`；只建候选，不搬原文 |
+| 想按需/定时扫微信、整理客户线索 | **扫**（扫库） | 读 `references/微信定时扫描.md`；先 probe 认栈和账号；全库发现用 `wechat_scan.py`，已有客户库用 `wechat_customer_scan.py` 反查；macOS 用 `--backend wechat-cli`；定时用 `wechat_schedule.ps1`；只建候选，不搬原文 |
 
 判断不了就问一句：「你现在是有东西没地方放，还是有地方但不好用，还是建了没用起来？」
 
@@ -167,7 +167,7 @@ version: 2.6.0
 - 要决定写入哪份 Agent 规则、模块怎么装、装不了怎么降级 → `references/Agent适配.md`
 - 要判断他的库为什么用不上、怎么选第一条回路 → `references/工作回路.md`
 - 要接微信/朋友圈、判断能不能扫、怎么装、怎么读 → `references/微信适配.md`
-- 要按需/定时扫微信、出客户候选 → `references/微信定时扫描.md`、`scripts/wechat_scan.py`、`scripts/wechat_customer_scan.py`、`scripts/wechat_schedule.ps1`
+- 要按需/定时扫微信、出客户候选 → `references/微信定时扫描.md`、`scripts/wechat_scan.py`、`scripts/wechat_customer_scan.py`、`scripts/wechat_schedule.ps1`；macOS 走 `--backend wechat-cli`
 - 要看一段完整对话怎么走 → `references/对话样例.md`
 - 要接别的 skill、定接口、升版本 → `references/基座契约.md`
 - 要装日常子 skill → `modules/`、`references/模块安装.md`
